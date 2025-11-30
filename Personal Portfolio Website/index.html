@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Personal Portfolio</title>
+  <meta name="description" content="Personal portfolio - projects, skills and contact">
+  <style>
+    /* ====== Reset & base ====== */
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --accent:#06b6d4; /* teal */
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;padding:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg, #071029 0%, #061021 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    .container{max-width:var(--maxw);margin:0 auto;padding:24px}
+
+    /* ====== Custom scrollbar ====== */
+    /* Webkit */
+    ::-webkit-scrollbar{width:12px}
+    ::-webkit-scrollbar-track{background:transparent}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(180deg, rgba(6,182,212,0.18), rgba(6,182,212,0.38));border-radius:10px;border:3px solid rgba(0,0,0,0.15)}
+
+    /* ====== Navbar ====== */
+    .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:calc(100% - 48px);max-width:var(--maxw);z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .brand h1{font-size:16px;margin:0}
+
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:8px 12px;border-radius:12px;background:var(--glass);backdrop-filter: blur(6px)}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600;font-size:14px}
+    nav a.active{color:var(--accent);background:rgba(6,182,212,0.06)}
+
+    /* Mobile nav */
+    .hamburger{display:none;background:transparent;border:0;color:var(--muted);font-size:20px;padding:8px;border-radius:10px}
+    @media (max-width:840px){
+      nav ul{display:none;position:fixed;right:18px;top:72px;flex-direction:column;padding:12px;background:rgba(6,6,12,0.6);box-shadow:0 6px 30px rgba(0,0,0,0.6)}
+      nav ul.show{display:flex}
+      .hamburger{display:block}
+    }
+
+    /* ====== Hero ====== */
+    header.hero{padding:120px 0 60px}
+    .hero-grid{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:center}
+    .hero-title{font-size:40px;margin:0 0 12px}
+    .hero-sub{color:var(--muted);margin:0 0 20px}
+    .cta{display:inline-block;padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#8b5cf6);color:#021018;font-weight:700;text-decoration:none}
+    .profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(3,7,18,0.6)}
+    .profile-card img{width:100%;height:260px;object-fit:cover;border-radius:12px}
+
+    /* ====== Sections ====== */
+    section{padding:64px 0}
+    h2.section-title{font-size:24px;margin:0 0 16px}
+    p.lead{color:var(--muted);margin:0 0 22px}
+
+    /* Projects grid */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:14px;overflow:hidden}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .card h3{margin:12px 0 6px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    @media (max-width:1000px){.projects{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.hero-grid{grid-template-columns:1fr} .projects{grid-template-columns:1fr} .container{padding:18px}}
+
+    /* Skills */
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{padding:8px 10px;background:rgba(255,255,255,0.03);border-radius:10px;color:var(--muted);font-weight:600}
+
+    /* Contact form */
+    .form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .form input,.form textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .form textarea{grid-column:1/-1;min-height:120px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:#022; font-weight:700;text-decoration:none;border:0}
+
+    /* Footer */
+    footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:16px;align-items:center}
+
+  </style>
+</head>
+<body>
+  <div class="nav" >
+    <div class="brand">
+      <div class="logo">SP</div>
+      <div>
+        <h1 style="font-size:14px;margin:0">Saurabh Pundhir</h1>
+        <div class="muted" style="font-size:12px">Web · AI/ML · Designer</div>
+      </div>
+    </div>
+    <nav> 
+      <ul>
+        <li><a href="#home" class="navlink active">Home</a></li>
+        <li><a href="#about" class="navlink">About</a></li>
+        <li><a href="#projects" class="navlink">Projects</a></li>
+        <li><a href="#skills" class="navlink">Skills</a></li>
+        <li><a href="#contact" class="navlink">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <div class="container">
+      <header id="home" class="hero">
+        <div class="hero-grid">
+          <div>
+            <p class="muted">Hello — I'm</p>
+            <h2 class="hero-title">Saurabh Pundhir — Front-end Developer & AI Enthusiast</h2>
+            <p class="hero-sub">I build responsive web apps, machine‑learning prototypes, and clean UI/UX. I love solving problems and turning ideas into production.</p>
+            <a class="cta" href="#projects">See Projects</a>
+            <div style="height:18px"></div>
+            <div class="row">
+              <div style="background:var(--glass);padding:8px 12px;border-radius:10px">📍 Delhi</div>
+              <div style="background:var(--glass);padding:8px 12px;border-radius:10px">📧 saurabhpundhir01@mail.com</div>
+            </div>
+          </div>
+
+          <aside class="profile-card">
+            <img src="https://source.unsplash.com/360x260/?portrait" alt="Profile photo">
+            <h3 style="margin:12px 0 6px">About me</h3>
+            <p class="muted">I craft full-stack apps with a focus on clean UI and efficient ML pipelines. Always learning, always shipping.</p>
+          </aside>
+        </div>
+      </header>
+
+      <section id="about">
+        <h2 class="section-title">About</h2>
+        <p class="lead">I specialize in building end-to-end web applications and prototypes that combine pragmatic engineering with delightful design.</p>
+        <div style="display:flex;gap:20px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <h3 style="margin:0 0 6px">Experience</h3>
+            <p class="muted">3+ years building web apps, 1 year on ML projects. Familiar with React, Node.js, Python, and cloud deployment.</p>
+          </div>
+          <div style="width:260px">
+            <h3 style="margin:0 0 6px">Education</h3>
+            <p class="muted">B.Tech — Computer Science</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <p class="lead">A few projects I've shipped — click to explore.</p>
+        <div class="projects">
+          <article class="card">
+            <img src="https://source.unsplash.com/800x600/?code" alt="project image">
+            <h3>Portfolio Website</h3>
+            <p class="muted">Responsive single-page portfolio built with HTML/CSS/JS. Smooth scrolling and a lightweight build.</p>
+          </article>
+
+          <article class="card">
+            <img src="https://source.unsplash.com/800x600/?app" alt="project image">
+            <h3>Task Manager App</h3>
+            <p class="muted">A productivity app with realtime sync and authentication.</p>
+          </article>
+
+          <article class="card">
+            <img src="https://source.unsplash.com/800x600/?ai" alt="project image">
+            <h3>ML Image Classifier</h3>
+            <p class="muted">Prototype classifier trained on transfer learning for quick image labeling.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2 class="section-title">Skills</h2>
+        <p class="lead">Tech and tools I use often.</p>
+        <div class="skills">
+          <div class="skill">HTML</div>
+          <div class="skill">CSS</div>
+          <div class="skill">JavaScript</div>
+         <div class="skill">Java</div>
+          <div class="skill">Python</div>
+          <div class="skill">React</div>
+            <div class="skill">DSA</div>
+        </div>
+    
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="lead">Want to work together? Send a message.</p>
+        <form class="form" onsubmit="event.preventDefault();alert('Form submitted (demo)')">
+          <input type="text" placeholder="Your name" required>
+          <input type="email" placeholder="Your email" required>
+          <textarea placeholder="Message..." required></textarea>
+          <div style="grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end">
+            <button class="btn" type="submit">Send</button>
+          </div>
+        </form>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Saurabh — Built with ❤️
+      </footer>
+    </div>
+  </main>
+
+ 
+</body>
+</html>
